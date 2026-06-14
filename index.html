@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#FBF8F3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="露露宝贝专享菜单">
+<title>露露宝贝的专享菜单 💖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF8F3;--cream2:#F5F0E6;
+  --gold:#C8A862;--gold-deep:#A8854A;
+  --ink:#33302C;--ink-soft:#6F6A62;--ink-faint:#A8A199;
+  --line:#E8E1D3;--white:#FFFFFF;
+  --selected-bg:#FFF5F7;
+  --pink:#FFB6C1;--pink-deep:#E8849A;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{background:var(--cream);color:var(--ink);font-family:'PingFang SC','Noto Sans SC',sans-serif;}
+body{min-height:100vh;padding-bottom:100px;}
+.serif{font-family:'Noto Serif SC',serif;}
+.wrap{max-width:480px;margin:0 auto;padding:0 18px;}
+
+.header{padding:36px 18px 22px;text-align:center;background:linear-gradient(180deg,#FFF5F7 0%,var(--cream) 100%);}
+.kicker{font-size:12px;letter-spacing:0.15em;color:var(--pink-deep);margin-bottom:10px;font-weight:500;}
+.title{font-size:26px;font-weight:700;color:var(--ink);margin-bottom:6px;letter-spacing:0.02em;}
+.subtitle{font-size:13px;color:var(--ink-faint);line-height:1.7;}
+.divider{width:60px;height:2px;background:linear-gradient(90deg,var(--pink),var(--gold));margin:14px auto 0;border-radius:2px;}
+
+.rules-card{margin:16px 18px;background:linear-gradient(135deg,#FFF0F3,#FFF8EC);border:1.5px solid var(--pink);border-radius:16px;padding:16px 18px;}
+.rules-title{font-size:14px;font-weight:700;color:var(--pink-deep);margin-bottom:8px;}
+.rules-text{font-size:13px;color:var(--ink-soft);line-height:2.0;}
+
+.unlock-card{margin:12px 18px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px 16px;}
+.unlock-title{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:3px;}
+.unlock-desc{font-size:11.5px;color:var(--ink-faint);margin-bottom:9px;line-height:1.5;}
+.unlock-row{display:flex;gap:8px;}
+.unlock-row textarea{flex:1;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-family:inherit;font-size:12px;background:var(--cream);color:var(--ink);outline:none;resize:none;line-height:1.5;}
+.unlock-row textarea:focus{border-color:var(--pink);}
+.unlock-row button{border:none;border-radius:8px;background:var(--ink);color:white;padding:0 14px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;flex-shrink:0;}
+
+.partner-banner{margin:12px 18px;background:linear-gradient(135deg,#FFF0F3,#FFF8EC);border:1.5px solid var(--gold);border-radius:16px;padding:14px 16px;}
+.pb-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.pb-icon{width:30px;height:30px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:white;font-size:13px;font-weight:600;}
+.pb-text{font-size:13px;color:var(--ink-soft);flex:1;line-height:1.5;}
+.pb-text b{color:var(--ink);}
+.pb-clear{font-size:11px;color:var(--ink-faint);text-decoration:underline;background:none;border:none;cursor:pointer;font-family:inherit;}
+.partner-list{display:flex;flex-direction:column;gap:5px;}
+.partner-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink);background:rgba(255,255,255,0.6);border-radius:8px;padding:7px 10px;}
+.pi-dot{width:6px;height:6px;border-radius:50%;background:var(--gold-deep);flex-shrink:0;}
+
+.category{margin:22px 0 0;}
+.cat-head{display:flex;align-items:center;gap:10px;margin:0 18px 12px;padding-bottom:10px;border-bottom:1.5px solid var(--line);}
+.cat-emoji{font-size:21px;}
+.cat-title{font-size:17px;font-weight:700;letter-spacing:0.02em;flex:1;}
+.cat-sub{font-size:11px;color:var(--ink-faint);letter-spacing:0.05em;}
+.items-wrap{padding:0 18px;}
+
+.item{display:flex;align-items:center;gap:11px;background:var(--white);border:1px solid var(--line);border-radius:13px;padding:11px 13px;margin-bottom:8px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s;-webkit-user-select:none;user-select:none;}
+.item:active{transform:scale(0.98);}
+.item.selected{border-color:var(--pink);background:var(--selected-bg);}
+.item-check{width:21px;height:21px;border-radius:50%;border:1.5px solid var(--line);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:11px;color:transparent;}
+.item.selected .item-check{background:var(--pink-deep);border-color:var(--pink-deep);color:white;}
+.item-body{flex:1;min-width:0;}
+.item-name{font-size:14px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.item-tag{font-size:10px;font-weight:500;color:var(--gold-deep);background:rgba(200,168,98,0.15);border-radius:5px;padding:1px 6px;}
+.item-tag-pink{font-size:10px;font-weight:500;color:var(--pink-deep);background:#FFF0F3;border-radius:5px;padding:1px 6px;}
+.item-desc{font-size:11.5px;color:var(--ink-faint);margin-top:2px;line-height:1.5;}
+.item-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;}
+.item-emoji{font-size:22px;line-height:1;}
+.item-price{font-size:11px;font-weight:600;color:var(--pink-deep);background:#FFF0F3;border-radius:8px;padding:2px 8px;white-space:nowrap;}
+
+.secret-section{margin:22px 18px 0;background:linear-gradient(135deg,#1a1a2e,#2d1b3d);border-radius:16px;overflow:hidden;}
+.secret-header{padding:16px 18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;}
+.secret-title{font-size:15px;font-weight:700;color:#f0c6ff;display:flex;align-items:center;gap:8px;}
+.secret-hint{font-size:11px;color:rgba(240,198,255,0.5);}
+.secret-body{display:none;padding:0 16px 16px;}
+.secret-body.open{display:block;}
+.secret-item{display:flex;align-items:center;gap:11px;background:rgba(255,255,255,0.07);border:1px solid rgba(240,198,255,0.15);border-radius:12px;padding:11px 13px;margin-bottom:7px;cursor:pointer;transition:all .15s;}
+.secret-item.selected{background:rgba(240,198,255,0.15);border-color:rgba(240,198,255,0.4);}
+.secret-check{width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(240,198,255,0.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:transparent;}
+.secret-item.selected .secret-check{background:#c084fc;border-color:#c084fc;color:white;}
+.secret-item-body{flex:1;}
+.secret-item-name{font-size:14px;font-weight:600;color:#f0c6ff;}
+.secret-item-desc{font-size:11px;color:rgba(240,198,255,0.5);margin-top:2px;}
+.secret-item-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;}
+.secret-item-emoji{font-size:22px;}
+.secret-item-price{font-size:11px;font-weight:600;color:#c084fc;background:rgba(192,132,252,0.15);border-radius:8px;padding:2px 8px;white-space:nowrap;}
+
+.footer{position:fixed;bottom:0;left:0;right:0;background:rgba(251,248,243,0.95);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;z-index:50;}
+.footer-info{flex:1;}
+.footer-count{font-size:13px;color:var(--ink-soft);}
+.footer-count b{color:var(--ink);font-weight:700;}
+.footer-total{font-size:11px;color:var(--pink-deep);margin-top:1px;font-weight:600;}
+.footer-btn{border:none;border-radius:12px;background:linear-gradient(135deg,var(--pink-deep),#c8628a);color:white;padding:13px 20px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:opacity .15s;white-space:nowrap;}
+.footer-btn:active{opacity:.85;}
+.footer-btn:disabled{background:var(--ink-faint);cursor:not-allowed;}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(51,48,44,0.6);display:none;align-items:flex-end;justify-content:center;z-index:100;}
+.modal-overlay.show{display:flex;}
+.modal{background:var(--white);border-radius:24px 24px 0 0;padding:24px 20px 40px;width:100%;max-width:480px;text-align:center;max-height:85vh;overflow-y:auto;}
+.modal-handle{width:36px;height:4px;background:var(--line);border-radius:2px;margin:0 auto 18px;}
+.modal-title{font-size:18px;font-weight:700;margin-bottom:4px;}
+.modal-sub{font-size:12px;color:var(--ink-faint);margin-bottom:14px;line-height:1.6;}
+.code-box{background:var(--cream2);border:1px solid var(--line);border-radius:10px;padding:11px;font-size:10.5px;font-family:monospace;color:var(--ink-soft);word-break:break-all;text-align:left;line-height:1.6;margin-bottom:12px;max-height:80px;overflow-y:auto;}
+.modal-list{text-align:left;margin-bottom:14px;max-height:160px;overflow-y:auto;}
+.modal-list .partner-item{margin-bottom:5px;}
+.modal-btns{display:flex;gap:10px;}
+.modal-btns button{flex:1;border-radius:11px;padding:12px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;border:1px solid var(--line);background:var(--white);color:var(--ink);}
+.modal-btns button.primary{background:linear-gradient(135deg,var(--pink-deep),#c8628a);color:white;border:none;}
+.modal-close{margin-top:12px;font-size:12px;color:var(--ink-faint);background:none;border:none;cursor:pointer;text-decoration:underline;font-family:inherit;}
+.copied-tip{font-size:11px;color:var(--pink-deep);margin-top:8px;height:14px;font-weight:500;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="kicker">💌 Only For You · 专属定制</div>
+  <h1 class="title serif">露露宝贝的专享菜单</h1>
+  <div class="subtitle">用心准备的每一样，都只给你 🥰</div>
+  <div class="divider"></div>
+</div>
+
+<div class="rules-card">
+  <div class="rules-title">💖 本店规则</div>
+  <div class="rules-text">
+    所有美食、酒水、快乐项目，<b>无限量供应</b> 🍽️<br>
+    专属服务：随叫随到，宠你到底 😘<br>
+    愿我的女孩，吃好喝好，快乐没烦恼！
+  </div>
+</div>
+
+<div class="unlock-card">
+  <div class="unlock-title">💌 收到对方的心意码？</div>
+  <div class="unlock-desc">把微信里收到的心意码粘贴进来，看看TA为你选了什么</div>
+  <div class="unlock-row">
+    <textarea id="unlockInput" rows="2" placeholder="粘贴心意码…"></textarea>
+    <button onclick="unlockPartner()">解锁</button>
+  </div>
+</div>
+
+<div id="partnerBanner" style="display:none;" class="partner-banner">
+  <div class="pb-head">
+    <div class="pb-icon" id="partnerInitial"></div>
+    <div class="pb-text"><b id="partnerName"></b> 为你准备了以下心意 ✦</div>
+    <button class="pb-clear" onclick="clearPartner()">清除</button>
+  </div>
+  <div class="partner-list" id="partnerList"></div>
+</div>
+
+<div id="categories"></div>
+
+<div class="secret-section">
+  <div class="secret-header" onclick="toggleSecret()">
+    <div class="secret-title">🔐 隐藏菜单</div>
+    <div class="secret-hint" id="secretHint">点击解锁 ✨</div>
+  </div>
+  <div class="secret-body" id="secretBody">
+    <div id="secret-items"></div>
+  </div>
+</div>
+<div style="height:24px;"></div>
+
+<div class="footer">
+  <div class="footer-info">
+    <div class="footer-count">已选 <b id="selCount">0</b> 项</div>
+    <div class="footer-total" id="footerTotal"></div>
+  </div>
+  <button class="footer-btn" id="generateBtn" onclick="openModal()" disabled>生成心意码 💌</button>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">你的专属心意码 💌</div>
+    <div class="modal-sub">复制下方文字，通过微信发给对方<br>对方粘贴进来就能看到你的心意</div>
+    <div class="code-box" id="codeBox"></div>
+    <div class="modal-list" id="modalList"></div>
+    <div class="modal-btns">
+      <button onclick="copyCode()">复制心意码</button>
+      <button class="primary" onclick="closeModal()">完成 ✓</button>
+    </div>
+    <div class="copied-tip" id="copiedTip"></div>
+    <button class="modal-close" onclick="closeModal()">关闭</button>
+  </div>
+</div>
+
+<script>
+const MY_NAME = '露露宝贝';
+
+const menuData = [
+  {
+    key:'drinks', emoji:'🍹', title:'特调饮品', sub:'Signature Drinks',
+    items:[
+      {id:'d1', name:'白酒', desc:'喝了会变小疯子，但好像每次都很好玩😏', emoji:'🥃', price:8},
+      {id:'d2', name:'啤酒', desc:'配你最配，干一个？🍺', emoji:'🍺', price:6},
+      {id:'d3', name:'小小伏特加', desc:'加了果汁才肯喝对吧，哄你 🫙', emoji:'🍊', price:10},
+      {id:'d4', name:'小小威士忌', desc:'喝一口，眼睛亮晶晶那种 ✨', emoji:'🥂', price:12},
+      {id:'d5', name:'咖啡', desc:'困了叫我，我来端给你☕', emoji:'☕', price:8},
+      {id:'d6', name:'蜂蜜威士忌酸', desc:'温润回甘，微醺刚好', emoji:'🍯', price:30, tag:'招牌'},
+      {id:'d7', name:'莫吉托', desc:'清新薄荷，夏夜限定', emoji:'🌿', price:25},
+      {id:'d8', name:'气泡莓果特饮', desc:'不喝酒也可以，专门为你备的', emoji:'🫐', price:20},
+      {id:'d9', name:'香槟特调', desc:'庆祝时刻，和你一起举杯 🥂', emoji:'🍾', price:35},
+    ]
+  },
+  {
+    key:'food', emoji:'🍜', title:'陈董的养殖方向', sub:"Chef's Special",
+    items:[
+      {id:'f1', name:'小龙虾', desc:'专属剥虾服务，仅限宝贝本人，别人免谈 👑', emoji:'🦞', price:66, tag:'专属服务'},
+      {id:'f2', name:'鱼摆摆', desc:'清蒸 / 红烧 / 火锅，你说了算', emoji:'🐟', price:38},
+      {id:'f3', name:'打边炉', desc:'两个人围着锅，冬天最幸福的事', emoji:'🍲', price:58},
+      {id:'f4', name:'耗儿鱼', desc:'香辣鲜嫩，越吃越停不下来', emoji:'🌶️', price:28},
+      {id:'f5', name:'蛋炒饭', desc:'陈董独家秘方，简单但是香', emoji:'🍳', price:6},
+      {id:'f6', name:'芹菜炒肉丝', desc:'清香下饭神器，妈妈的味道', emoji:'🥢', price:8},
+      {id:'f7', name:'土豆', desc:'无限可能 🥔 煮煮炒炒烤烤随便', emoji:'🥔', price:6},
+      {id:'f8', name:'炝炒莲白', desc:'爽脆开胃，越吃越香', emoji:'🥬', price:6},
+      {id:'f9', name:'鱼香肉丝', desc:'经典川味，下饭首选', emoji:'🍖', price:10},
+      {id:'f10', name:'折耳根', desc:'爱了就是爱了，不接受反驳 😤', emoji:'🌿', price:8},
+      {id:'f11', name:'丝瓜汤', desc:'清甜滋润，喝了皮肤好 ✨', emoji:'🫙', price:8},
+      {id:'f12', name:'老鸭汤', desc:'炖得软糯，暖胃又暖心', emoji:'🦆', price:38},
+      {id:'f13', name:'排骨玉米汤', desc:'香甜鲜美，一喝就爱', emoji:'🌽', price:28},
+      {id:'f14', name:'蛋糕', desc:'正在努力学习中…🎂 敬请期待！', emoji:'🎂', price:18, tag:'学习中'},
+      {id:'f15', name:'水果拼盘', desc:'新鲜时令水果，甜甜的像你', emoji:'🍓', price:20},
+      {id:'f16', name:'烧烤', desc:'撸串配啤酒，人间值得 🔥', emoji:'🍢', price:48},
+      {id:'f17', name:'夜宵小食拼盘', desc:'薄脆、坚果与蜂蜜，宵夜伴侣', emoji:'🥜', price:28},
+      {id:'f18', name:'手作三明治', desc:'现做现享，料足份量大', emoji:'🥪', price:20},
+      {id:'f19', name:'深夜小火锅', desc:'两人份，暖胃暖心暖整个冬天', emoji:'🫕', price:45},
+      {id:'f20', name:'今天想出去吃 👑', desc:'公主决定，马上出发，去哪都行！', emoji:'🚗', price:0, tag:'公主专属'},
+    ]
+  },
+  {
+    key:'relax', emoji:'🎬', title:'放松时刻', sub:'Chill Time',
+    items:[
+      {id:'r1', name:'家庭私人影院', desc:'抱着你一起看，不许睡着 🎥', emoji:'🎬', price:20},
+      {id:'r2', name:'空投影 + 夜话', desc:'看星星聊到天亮，什么都可以说', emoji:'🌙', price:18},
+      {id:'r3', name:'双人桌游 / 纸牌', desc:'输了有惩罚哦，认真的👀', emoji:'🃏', price:10},
+      {id:'r4', name:'肩颈舒缓按摩', desc:'15分钟，缓解一天的疲惫', emoji:'💆', price:30},
+      {id:'r5', name:'香薰精油背部按摩', desc:'30分钟，舒缓助眠，睡前必选', emoji:'🌸', price:50, tag:'推荐'},
+      {id:'r6', name:'足部护理', desc:'温水浸泡＋足底按压，舒服到叫', emoji:'🦶', price:25},
+      {id:'r7', name:'头部放松按摩', desc:'10分钟，平复所有烦恼', emoji:'😌', price:18},
+      {id:'r8', name:'全身舒缓按摩', desc:'45分钟，深度放松，只许你享受', emoji:'✨', price:60},
+    ]
+  }
+];
+
+const secretItems = [
+  {id:'s1', name:'Live Kiss', desc:'随时随地，专属特供，不限次数💋', emoji:'💋', price:99},
+  {id:'s2', name:'泡澡', desc:'帮你准备好热水和花瓣，美美的🛁', emoji:'🛁', price:88},
+];
+
+const STORAGE_SEL = 'cm_sel_v3';
+const STORAGE_PARTNER = 'cm_partner_v3';
+let mySelection = new Set();
+let secretOpen = false;
+
+function init(){
+  const saved = localStorage.getItem(STORAGE_SEL);
+  if(saved){ try{ mySelection = new Set(JSON.parse(saved)); }catch(e){} }
+  renderCategories();
+  renderSecretItems();
+  updateFooter();
+  const pd = localStorage.getItem(STORAGE_PARTNER);
+  if(pd){ try{ renderPartnerBanner(JSON.parse(pd)); }catch(e){} }
+}
+
+function renderCategories(){
+  const wrap = document.getElementById('categories');
+  wrap.innerHTML = '';
+  menuData.forEach(cat => {
+    const sec = document.createElement('div');
+    sec.className = 'category';
+    sec.innerHTML = `
+      <div class="cat-head">
+        <span class="cat-emoji">${cat.emoji}</span>
+        <span class="cat-title serif">${cat.title}</span>
+        <span class="cat-sub">${cat.sub}</span>
+      </div>
+      <div class="items-wrap" id="items-${cat.key}"></div>
+    `;
+    wrap.appendChild(sec);
+    const container = sec.querySelector(`#items-${cat.key}`);
+    cat.items.forEach(item => container.appendChild(createItemEl(item)));
+  });
+}
+
+function createItemEl(item){
+  const el = document.createElement('div');
+  const sel = mySelection.has(item.id);
+  el.className = 'item' + (sel ? ' selected' : '');
+  const tagHtml = item.tag
+    ? (item.tag === '专属服务' || item.tag === '推荐'
+        ? `<span class="item-tag-pink">${item.tag}</span>`
+        : `<span class="item-tag">${item.tag}</span>`)
+    : '';
+  el.innerHTML = `
+    <div class="item-check">${sel ? '✓' : ''}</div>
+    <div class="item-body">
+      <div class="item-name">${item.name}${tagHtml}</div>
+      <div class="item-desc">${item.desc}</div>
+    </div>
+    <div class="item-right">
+      <div class="item-emoji">${item.emoji}</div>
+      <div class="item-price">${item.price === 0 ? '免费！🎉' : item.price + '零花钱'}</div>
+    </div>
+  `;
+  el.addEventListener('click', () => {
+    toggleId(item.id);
+    const nowSel = mySelection.has(item.id);
+    el.className = 'item' + (nowSel ? ' selected' : '');
+    el.querySelector('.item-check').textContent = nowSel ? '✓' : '';
+    updateFooter();
+  });
+  return el;
+}
+
+function renderSecretItems(){
+  const wrap = document.getElementById('secret-items');
+  wrap.innerHTML = '';
+  secretItems.forEach(item => {
+    const sel = mySelection.has(item.id);
+    const el = document.createElement('div');
+    el.className = 'secret-item' + (sel ? ' selected' : '');
+    el.innerHTML = `
+      <div class="secret-check">${sel ? '✓' : ''}</div>
+      <div class="secret-item-body">
+        <div class="secret-item-name">${item.name}</div>
+        <div class="secret-item-desc">${item.desc}</div>
+      </div>
+      <div class="secret-item-right">
+        <div class="secret-item-emoji">${item.emoji}</div>
+        <div class="secret-item-price">${item.price}零花钱</div>
+      </div>
+    `;
+    el.addEventListener('click', () => {
+      toggleId(item.id);
+      const nowSel = mySelection.has(item.id);
+      el.className = 'secret-item' + (nowSel ? ' selected' : '');
+      el.querySelector('.secret-check').textContent = nowSel ? '✓' : '';
+      updateFooter();
+    });
+    wrap.appendChild(el);
+  });
+}
+
+function toggleId(id){
+  if(mySelection.has(id)) mySelection.delete(id);
+  else mySelection.add(id);
+  localStorage.setItem(STORAGE_SEL, JSON.stringify([...mySelection]));
+}
+
+function toggleSecret(){
+  secretOpen = !secretOpen;
+  document.getElementById('secretBody').classList.toggle('open', secretOpen);
+  document.getElementById('secretHint').textContent = secretOpen ? '点击收起 ↑' : '点击解锁 ✨';
+}
+
+function getAllMap(){
+  const map = {};
+  menuData.forEach(cat => cat.items.forEach(i => { map[i.id] = i; }));
+  secretItems.forEach(i => { map[i.id] = i; });
+  return map;
+}
+
+function updateFooter(){
+  const count = mySelection.size;
+  document.getElementById('selCount').textContent = count;
+  document.getElementById('generateBtn').disabled = count === 0;
+  if(count > 0){
+    const map = getAllMap();
+    const total = [...mySelection].reduce((s,id) => s + (map[id]?.price || 0), 0);
+    document.getElementById('footerTotal').textContent = `共 ${total} 零花钱 🥰`;
+  } else {
+    document.getElementById('footerTotal').textContent = '';
+  }
+}
+
+function buildCode(){
+  const payload = { n: MY_NAME, s: [...mySelection] };
+  return btoa(encodeURIComponent(JSON.stringify(payload)));
+}
+
+function openModal(){
+  const code = buildCode();
+  window._shareCode = code;
+  document.getElementById('codeBox').textContent = code;
+  const map = getAllMap();
+  const listEl = document.getElementById('modalList');
+  listEl.innerHTML = '';
+  [...mySelection].forEach(id => {
+    const item = map[id];
+    if(!item) return;
+    const div = document.createElement('div');
+    div.className = 'partner-item';
+    div.innerHTML = `<span class="pi-dot"></span>${item.emoji} ${item.name} · ${item.price}零花钱`;
+    listEl.appendChild(div);
+  });
+  document.getElementById('copiedTip').textContent = '';
+  document.getElementById('modalOverlay').classList.add('show');
+}
+
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('show');
+}
+
+function copyCode(){
+  navigator.clipboard.writeText(window._shareCode).then(() => {
+    document.getElementById('copiedTip').textContent = '已复制，去微信发给她吧 ✓';
+  }).catch(() => {
+    document.getElementById('copiedTip').textContent = '请长按文字手动复制';
+  });
+}
+
+function unlockPartner(){
+  const raw = document.getElementById('unlockInput').value.trim();
+  if(!raw) return;
+  try{
+    const payload = JSON.parse(decodeURIComponent(atob(raw)));
+    localStorage.setItem(STORAGE_PARTNER, JSON.stringify(payload));
+    renderPartnerBanner(payload);
+    document.getElementById('unlockInput').value = '';
+    document.getElementById('partnerBanner').scrollIntoView({behavior:'smooth'});
+  }catch(e){
+    alert('心意码不对哦，请确认完整复制（不要有换行或多余空格）');
+  }
+}
+
+function renderPartnerBanner(payload){
+  const map = getAllMap();
+  document.getElementById('partnerName').textContent = payload.n;
+  document.getElementById('partnerInitial').textContent = payload.n.charAt(0);
+  const listEl = document.getElementById('partnerList');
+  listEl.innerHTML = '';
+  (payload.s || []).forEach(id => {
+    const item = map[id];
+    if(!item) return;
+    const div = document.createElement('div');
+    div.className = 'partner-item';
+    div.innerHTML = `<span class="pi-dot"></span>${item.emoji} ${item.name} · ${item.price}零花钱`;
+    listEl.appendChild(div);
+  });
+  document.getElementById('partnerBanner').style.display = 'block';
+}
+
+function clearPartner(){
+  localStorage.removeItem(STORAGE_PARTNER);
+  document.getElementById('partnerBanner').style.display = 'none';
+}
+
+init();
+</script>
+</body>
+</html>
